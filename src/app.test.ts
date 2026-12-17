@@ -52,7 +52,7 @@ describe('Image signing service', () => {
 		// Mock getSalt to return salt
 		(environment.getSalt as jest.Mock).mockResolvedValue('fake');
 		process.env.SALT = 'fallback-salt';
-		app = buildApp(() => mockPanda);
+		app = buildApp(() => Promise.resolve(mockPanda));
 	});
 
 	describe('GET /userdetails', () => {

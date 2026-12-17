@@ -19,20 +19,20 @@ interface SignedImageUrlConfig {
 	profile?: { width?: number; height?: number; quality?: number };
 }
 
-function getPanDomainAuth() {
-	const SETTINGS_BUCKET = 'pan-domain-auth-settings';
+function getPanDomainAuth(): Promise<PanDomainAuthentication> {
 	const stage = getStage();
-	const panda = new PanDomainAuthentication(
-		'gutoolsAuth-assym',
-		REGION,
-		SETTINGS_BUCKET,
-		SETTINGS_FILE,
-		guardianValidation,
-		stage === 'CODE' || stage === 'PROD'
-			? fromNodeProviderChain()
-			: fromIni(),
-	);
-	return panda;
+
+	return PanDomainAuthentication.builder({
+		cookieName: 'gutoolsAuth-assym',
+		region: REGION,
+		bucket: 'pan-domain-auth-settings',
+		keyFile: SETTINGS_FILE,
+		validateUser: guardianValidation,
+		credentialsProvider:
+			stage === 'CODE' || stage === 'PROD'
+				? fromNodeProviderChain()
+				: fromIni(),
+	});
 }
 
 function getCookieString(req: express.Request) {
@@ -42,8 +42,6 @@ function getCookieString(req: express.Request) {
 
 async function handleImageSigning(
 	config: SignedImageUrlConfig | undefined,
-	getPanda: () => PanDomainAuthentication,
-	req: express.Request,
 	res: express.Response,
 ) {
 	const url = config?.url;
@@ -76,36 +74,35 @@ async function handleImageSigning(
 	}
 }
 
-function withPandaAuth(
-	getPanda: () => PanDomainAuthentication,
+async function withPandaAuth(
+	getPanda: () => Promise<PanDomainAuthentication>,
 	req: express.Request,
 	res: express.Response,
 	onSuccess: (result: AuthenticationResult) => unknown,
 	onFailure: () => unknown,
-) {
-	const panda = getPanda();
-	panda
-		.verify(getCookieString(req))
-		.then((panAuthResult) => {
-			if (panAuthResult.success) {
-				onSuccess(panAuthResult);
+): Promise<void> {
+	try {
+		const panda = await getPanda();
+		try {
+			const result = await panda.verify(getCookieString(req));
+			if (result.success) {
+				await onSuccess(result);
 			} else {
-				onFailure();
+				await onFailure();
 			}
-		})
-		.catch((ex: unknown) => {
-			res.status(500).send({
-				error: 'Pan domain auth error',
-				ex: ex,
-			});
-		})
-		.finally(() => {
+		} finally {
 			panda.stop();
+		}
+	} catch (ex: unknown) {
+		res.status(500).send({
+			error: 'Pan domain auth error',
+			ex,
 		});
+	}
 }
 
 export function buildApp(
-	getPanda: () => PanDomainAuthentication = getPanDomainAuth,
+	getPanda: () => Promise<PanDomainAuthentication> = getPanDomainAuth,
 ): Express {
 	const app = express();
 
@@ -118,22 +115,18 @@ export function buildApp(
 
 	app.use(jsonBodyParser());
 
-	const uiHandler = (req: express.Request, res: express.Response) => {
+	const uiHandler = (req: express.Request, res: express.Response) =>
 		withPandaAuth(
 			getPanda,
 			req,
 			res,
-			async () => {
-				const panAuthResult = await getPanda().verify(
-					getCookieString(req),
-				);
+			(panAuthResult) => {
 				res.contentType('html').send(getUI(panAuthResult));
 			},
 			() => {
 				res.status(403).contentType('html').send(getLoginResponse(req));
 			},
 		);
-	};
 
 	app.get('/', uiHandler);
 
@@ -147,8 +140,6 @@ export function buildApp(
 				async () => {
 					await handleImageSigning(
 						req.body as SignedImageUrlConfig | undefined,
-						getPanda,
-						req,
 						res,
 					);
 				},
@@ -203,7 +194,7 @@ export function buildApp(
 							req.query.quality,
 						);
 					}
-					await handleImageSigning(config, getPanda, req, res);
+					await handleImageSigning(config, res);
 				},
 				() => {
 					res.status(403).send({
