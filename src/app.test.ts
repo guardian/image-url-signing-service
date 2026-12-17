@@ -11,7 +11,7 @@ import * as environment from './environment';
 import { handler as lambdaHandler } from './index';
 
 jest.mock('./environment', () => ({
-	...jest.requireActual('./environment'),
+	...jest.requireActual<typeof environment>('./environment'),
 	getSalt: jest.fn(),
 }));
 
