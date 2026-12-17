@@ -11,9 +11,8 @@ on:
 jobs:
   image-url-signing-service-build:
     if: >-
-      (github.actor != 'dependabot[bot]') &&
-        (github.event.pull_request.head.repo.owner.login == 'guardian' ||
-          github.event_name == 'push')
+      (github.event.pull_request.head.repo.owner.login == 'guardian' ||
+        github.event_name == 'push')
 
     name: image-url-signing-service build
     permissions:
