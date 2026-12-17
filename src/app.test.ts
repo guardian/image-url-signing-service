@@ -11,7 +11,7 @@ import * as environment from './environment';
 import { handler as lambdaHandler } from './index';
 
 jest.mock('./environment', () => ({
-	...jest.requireActual('./environment'),
+	...jest.requireActual<typeof environment>('./environment'),
 	getSalt: jest.fn(),
 }));
 
@@ -52,7 +52,7 @@ describe('Image signing service', () => {
 		// Mock getSalt to return salt
 		(environment.getSalt as jest.Mock).mockResolvedValue('fake');
 		process.env.SALT = 'fallback-salt';
-		app = buildApp(() => mockPanda);
+		app = buildApp(() => Promise.resolve(mockPanda));
 	});
 
 	describe('GET /userdetails', () => {
