@@ -1,73 +1,73 @@
 {
-  "name": "image-url-signing-service",
-  "version": "0.0.1",
-  "description": "Node TypeScript Service to Sign Gu Image URLs",
-  "main": "index.js",
-  "repository": "https://github.com/guardian/image-url-signing-service",
-  "author": "The Guardian",
-  "license": "MIT",
-  "private": false,
-  "cloudformation": "./cfn.yaml",
-  "buildDir": "tmp/lambda",
-  "projectName": "targeting:image-url-signing-service",
-  "engines": {
-    "node": ">=24"
-  },
-  "dependencies": {
-    "@aws-sdk/client-secrets-manager": "3.1180.0",
-    "@codegenie/serverless-express": "5.0.0",
-    "@guardian/image": "1.1.0",
-    "@guardian/pan-domain-node": "3.0.0",
-    "@rollup/plugin-json": "6.2.0",
-    "body-parser": "2.4.0",
-    "cors": "2.8.6",
-    "dotenv": "18.0.10",
-    "express": "5.3.0"
-  },
-  "devDependencies": {
-    "@aws-sdk/credential-providers": "3.1181.0",
-    "@guardian/eslint-config-typescript": "10.0.1",
-    "@guardian/prettier": "4.0.0",
-    "@rollup/plugin-commonjs": "29.1.0",
-    "@rollup/plugin-node-resolve": "16.0.3",
-    "@rollup/plugin-typescript": "12.3.1",
-    "@types/aws-lambda": "8.10.164",
-    "@types/body-parser": "2.2.0",
-    "@types/cors": "2.8.19",
-    "@types/express": "5.0.6",
-    "@types/jest": "30.0.0",
-    "@types/node": "26.6.11",
-    "@types/supertest": "7.2.1",
-    "esbuild": "0.28.2",
-    "eslint": "8.56.0",
-    "jest": "^30.5.2",
-    "prettier": "2.8.8",
-    "rollup": "4.70.0",
-    "supertest": "7.3.2",
-    "ts-jest": "29.4.15",
-    "ts-node-dev": "2.0.0",
-    "tslib": "2.9.1",
-    "typescript": "5.3.3"
-  },
-  "scripts": {
-    "dev": "LOCAL=true ts-node-dev --respawn --transpile-only src/index.ts",
-    "test": "jest",
-    "prebuild": "rm -rf dist",
-    "build": "esbuild src/index.ts --bundle --platform=node --outdir=dist",
-    "prettier:check": "prettier . --check",
-    "prettier:fix": "prettier . --write",
-    "lint": "eslint . --ext .ts,.tsx"
-  },
-  "pnpm": {
-    "overrides": {
-      "brace-expansion@>=3.0.0 <5.0.9": "5.0.9",
-      "browserslist@4.28.6": "4.28.7",
-      "form-data@3": "3.0.5",
-      "form-data@4": "4.0.6",
-      "js-yaml@3": "3.15.2",
-      "js-yaml@4": "4.3.2",
-      "minimatch": ">=9.0.7"
-    }
-  },
-  "packageManager": "pnpm@10.33.0"
+	"name": "image-url-signing-service",
+	"version": "0.0.1",
+	"description": "Node TypeScript Service to Sign Gu Image URLs",
+	"main": "index.js",
+	"repository": "https://github.com/guardian/image-url-signing-service",
+	"author": "The Guardian",
+	"license": "MIT",
+	"private": false,
+	"cloudformation": "./cfn.yaml",
+	"buildDir": "tmp/lambda",
+	"projectName": "targeting:image-url-signing-service",
+	"engines": {
+		"node": ">=24"
+	},
+	"dependencies": {
+		"@aws-sdk/client-secrets-manager": "3.1180.0",
+		"@codegenie/serverless-express": "5.0.0",
+		"@guardian/image": "1.1.0",
+		"@guardian/pan-domain-node": "3.0.0",
+		"@rollup/plugin-json": "6.2.0",
+		"body-parser": "2.4.0",
+		"cors": "2.8.6",
+		"dotenv": "18.0.10",
+		"express": "5.3.0"
+	},
+	"devDependencies": {
+		"@aws-sdk/credential-providers": "3.1181.0",
+		"@guardian/eslint-config-typescript": "10.0.1",
+		"@guardian/prettier": "4.0.0",
+		"@rollup/plugin-commonjs": "29.1.0",
+		"@rollup/plugin-node-resolve": "16.0.3",
+		"@rollup/plugin-typescript": "12.3.1",
+		"@types/aws-lambda": "8.10.164",
+		"@types/body-parser": "2.2.0",
+		"@types/cors": "2.8.19",
+		"@types/express": "5.0.6",
+		"@types/jest": "30.0.0",
+		"@types/node": "26.6.11",
+		"@types/supertest": "7.2.1",
+		"esbuild": "0.28.2",
+		"eslint": "8.56.0",
+		"jest": "^30.5.2",
+		"prettier": "2.8.8",
+		"rollup": "4.70.0",
+		"supertest": "7.3.2",
+		"ts-jest": "29.4.15",
+		"ts-node-dev": "2.0.0",
+		"tslib": "2.9.1",
+		"typescript": "5.3.3"
+	},
+	"scripts": {
+		"dev": "LOCAL=true ts-node-dev --respawn --transpile-only src/index.ts",
+		"test": "jest",
+		"prebuild": "rm -rf dist",
+		"build": "esbuild src/index.ts --bundle --platform=node --outdir=dist",
+		"prettier:check": "prettier . --check",
+		"prettier:fix": "prettier . --write",
+		"lint": "eslint . --ext .ts,.tsx"
+	},
+	"pnpm": {
+		"overrides": {
+			"brace-expansion@>=3.0.0 <5.0.9": "5.0.9",
+			"browserslist@4.28.6": "4.28.7",
+			"form-data@3": "3.0.5",
+			"form-data@4": "4.0.6",
+			"js-yaml@3": "3.15.2",
+			"js-yaml@4": "4.3.2",
+			"minimatch": ">=9.0.7"
+		}
+	},
+	"packageManager": "pnpm@10.33.0"
 }

@@ -41,7 +41,7 @@ The service retrieves the salt from AWS Secrets Manager. You need to create a se
 3. Set the secret value as a JSON object:
     ```json
     {
-        "salt": "your-salt-value"
+    	"salt": "your-salt-value"
     }
     ```
 4. The Lambda IAM role has permissions to read secrets matching `image-url-signing-service-*`
