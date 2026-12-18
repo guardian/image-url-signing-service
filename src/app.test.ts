@@ -10,6 +10,7 @@ import { buildApp } from './app';
 import * as environment from './environment';
 import { handler as lambdaHandler } from './index';
 
+// eslint-disable-next-line @typescript-eslint/no-unsafe-return -- jest.requireActual returns any
 jest.mock('./environment', () => ({
 	...jest.requireActual<typeof environment>('./environment'),
 	getSalt: jest.fn(),
