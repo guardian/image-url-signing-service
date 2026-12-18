@@ -107,7 +107,9 @@ export function buildApp(
 	const app = express();
 
 	// the braze-components storybook tool makes request to this app
-	const brazeComponentsOrigin = `https://braze-components.${getStage() === 'CODE' ? 'code.dev-' : ''}gutools.co.uk`;
+	const brazeComponentsOrigin = `https://braze-components.${
+		getStage() === 'CODE' ? 'code.dev-' : ''
+	}gutools.co.uk`;
 
 	app.use(
 		cors({
