@@ -31,7 +31,7 @@
 		"@rollup/plugin-commonjs": "29.1.0",
 		"@rollup/plugin-node-resolve": "16.0.3",
 		"@rollup/plugin-typescript": "12.3.1",
-		"@types/aws-lambda": "8.10.164",
+		"@types/aws-lambda": "8.10.165",
 		"@types/body-parser": "2.2.0",
 		"@types/cors": "2.8.19",
 		"@types/express": "5.0.6",
