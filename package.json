@@ -28,7 +28,7 @@
 		"@aws-sdk/credential-providers": "3.1181.0",
 		"@guardian/eslint-config-typescript": "10.0.1",
 		"@guardian/prettier": "4.0.0",
-		"@rollup/plugin-commonjs": "29.1.0",
+		"@rollup/plugin-commonjs": "29.1.2",
 		"@rollup/plugin-node-resolve": "16.0.3",
 		"@rollup/plugin-typescript": "12.3.1",
 		"@types/aws-lambda": "8.10.164",
